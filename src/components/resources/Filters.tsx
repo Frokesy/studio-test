@@ -1,4 +1,5 @@
 import { Box, Checkbox, Text, VStack } from "@chakra-ui/react";
+import { FilterIcon } from "../defaults/Icons";
 
 interface FilterItemProps {
   id: number;
@@ -31,17 +32,31 @@ const Filters = () => {
     },
   ];
   return (
-    <Box w="20%">
+    <Box w={{ base: "100%", md: "20%" }}>
       <Text
         fontSize={16}
         borderBottom={"2px solid #ccc"}
         fontWeight={600}
         pb={6}
+        display={{ base: "none", md: "block" }}
       >
         Filter
       </Text>
 
-      <VStack>
+      <Box
+        display={{ base: "flex", md: "none" }}
+        alignItems={"center"}
+        w={"100%"}
+        spaceX={3}
+        bg={"#f2f2f2"}
+        py={4}
+        justifyContent={"center"}
+      >
+        <FilterIcon />
+        <Text fontWeight={500}>Show Filters</Text>
+      </Box>
+
+      <VStack display={{ base: "none", md: "block" }}>
         {filterItems.map((item) => (
           <Box key={item.id} w="100%">
             <Text fontSize={16} fontWeight={600} my={6}>
