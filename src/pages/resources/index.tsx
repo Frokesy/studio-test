@@ -1,12 +1,12 @@
-import { Text } from "@chakra-ui/react";
 import Container from "../../components/defaults/Container";
 import NavBar from "../../components/defaults/NavBar";
+import Hero from "../../components/resources/Hero";
 
 const Resources = () => {
   return (
     <Container>
       <NavBar active="Resources" />
-      <Text color="#333">Hello world</Text>
+      <Hero />
     </Container>
   );
 };

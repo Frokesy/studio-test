@@ -20,12 +20,12 @@ const NavBar = ({ active }: NavBarProps) => {
   ];
   return (
     <>
-      <Box bg="#fff" py={4}>
+      <Box bg="#fff" pt={4} boxShadow="0px 4px 10px rgba(0, 0, 0, 0.15)">
         <Box
           mx="auto"
           w="90vw"
-          alignItems={"center"}
           display={"flex"}
+          py={{ base: 4, md: 0 }}
           justifyContent="space-between"
         >
           <Box
@@ -34,7 +34,7 @@ const NavBar = ({ active }: NavBarProps) => {
             color={"#333"}
             spaceX={20}
           >
-            <HStack>
+            <HStack mt={{ base: -2, md: -4 }}>
               <Logo />
               <Text color="#404040" ml="2" fontSize="23px" fontWeight="600">
                 LOGO
@@ -46,11 +46,11 @@ const NavBar = ({ active }: NavBarProps) => {
                 <NavLink key={item.id} to={item.href}>
                   <Box
                     pt={3}
-                    pb={3}
+                    pb={6}
                     px={6}
                     borderBottom={
                       active === item.label
-                        ? "3px solid #314EF9"
+                        ? "6px solid #314EF9"
                         : "3px solid transparent"
                     }
                     color={active === item.label ? "#314EF9" : "#2C3237"}
@@ -68,6 +68,7 @@ const NavBar = ({ active }: NavBarProps) => {
             display={{ base: "none", md: "flex" }}
             alignItems={"center"}
             spaceX={4}
+            mt={-4}
           >
             <Switch.Root colorPalette="blue">
               <Switch.HiddenInput />
