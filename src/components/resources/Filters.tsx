@@ -1,6 +1,8 @@
 import { Box, Checkbox, Text, VStack } from "@chakra-ui/react";
 import { FilterIcon } from "../defaults/Icons";
 import { useFilter } from "../../context/FilterContext";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface FilterItemProps {
   id: number;
@@ -9,8 +11,11 @@ interface FilterItemProps {
   items: string[];
 }
 
+const MotionBox = motion(Box);
+
 const Filters = () => {
   const { selectedFilters, toggleFilter } = useFilter();
+  const [showFilters, setShowFilters] = useState(false);
 
   const filterItems: FilterItemProps[] = [
     {
@@ -59,10 +64,50 @@ const Filters = () => {
         bg={"#f2f2f2"}
         py={4}
         justifyContent={"center"}
+        cursor="pointer"
+        onClick={() => setShowFilters((prev) => !prev)}
       >
         <FilterIcon />
-        <Text fontWeight={500}>Show Filters</Text>
+        <Text fontWeight={500}>
+          {showFilters ? "Hide Filters" : "Show Filters"}
+        </Text>
       </Box>
+
+      <AnimatePresence>
+        {showFilters && (
+          <MotionBox
+            display={{ base: "block", md: "none" }}
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            overflow="hidden"
+            transition={{ duration: 0.3 }}
+          >
+            {filterItems.map((item) => (
+              <Box key={item.id} w="100%">
+                <Text fontSize={16} fontWeight={600} my={6}>
+                  {item.type}
+                </Text>
+                <VStack>
+                  {item.items.map((i, index) => (
+                    <Checkbox.Root
+                      key={index}
+                      checked={selectedFilters[item.key]?.includes(i) || false}
+                      onChange={() => toggleFilter(item.key, i)}
+                      mt={2}
+                      w="100%"
+                    >
+                      <Checkbox.HiddenInput />
+                      <Checkbox.Control />
+                      <Checkbox.Label>{i}</Checkbox.Label>
+                    </Checkbox.Root>
+                  ))}
+                </VStack>
+              </Box>
+            ))}
+          </MotionBox>
+        )}
+      </AnimatePresence>
 
       <VStack display={{ base: "none", md: "block" }}>
         {filterItems.map((item) => (
