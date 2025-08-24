@@ -14,9 +14,9 @@ interface NavLinkItem {
 
 const NavBar = ({ active }: NavBarProps) => {
   const links: NavLinkItem[] = [
-    { id: 1, label: "Dashboard", href: "/dashboard" },
+    { id: 1, label: "Dashboard", href: "#" },
     { id: 2, label: "Resources", href: "/" },
-    { id: 3, label: "Toolkit", href: "/toolkit" },
+    { id: 3, label: "Toolkit", href: "#" },
   ];
   return (
     <>
