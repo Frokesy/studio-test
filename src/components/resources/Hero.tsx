@@ -1,7 +1,10 @@
 import { Box, Input, InputGroup, Text } from "@chakra-ui/react";
 import { SearchIcon } from "../defaults/Icons";
+import { useFilter } from "../../context/FilterContext";
 
 const Hero = () => {
+  const { searchTerm, setSearchTerm } = useFilter();
+
   return (
     <Box
       display={"flex"}
@@ -28,6 +31,8 @@ const Hero = () => {
         startElement={<SearchIcon />}
       >
         <Input
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
           bg="#fff"
           borderColor={{ base: "#fff", md: "#A1A1A1" }}
           py="30px"

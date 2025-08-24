@@ -1,17 +1,22 @@
 import { Box, Checkbox, Text, VStack } from "@chakra-ui/react";
 import { FilterIcon } from "../defaults/Icons";
+import { useFilter } from "../../context/FilterContext";
 
 interface FilterItemProps {
   id: number;
   type: string;
+  key: string;
   items: string[];
 }
 
 const Filters = () => {
+  const { selectedFilters, toggleFilter } = useFilter();
+
   const filterItems: FilterItemProps[] = [
     {
       id: 1,
       type: "Key Foundational Principles",
+      key: "topics",
       items: [
         "Secure Base",
         "Sense of Appreciation",
@@ -23,14 +28,17 @@ const Filters = () => {
     {
       id: 2,
       type: "Document type",
+      key: "docTypes",
       items: ["DOC", "Link", "PDF", "Video"],
     },
     {
       id: 3,
       type: "Categories",
+      key: "categories",
       items: ["Sample", "Sample", "Sample", "Sample", "Sample"],
     },
   ];
+
   return (
     <Box w={{ base: "100%", md: "20%" }}>
       <Text
@@ -64,7 +72,13 @@ const Filters = () => {
             </Text>
             <VStack>
               {item.items.map((i, index) => (
-                <Checkbox.Root key={index} mt={2} w="100%">
+                <Checkbox.Root
+                  key={index}
+                  checked={selectedFilters[item.key]?.includes(i) || false}
+                  onChange={() => toggleFilter(item.key, i)}
+                  mt={2}
+                  w="100%"
+                >
                   <Checkbox.HiddenInput />
                   <Checkbox.Control />
                   <Checkbox.Label>{i}</Checkbox.Label>
