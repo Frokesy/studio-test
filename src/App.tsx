@@ -1,8 +1,14 @@
+import { AnimatePresence } from "framer-motion";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import Resources from "./pages/resources";
+
 const App = () => {
+  const router = createBrowserRouter([{ path: "/", element: <Resources /> }]);
+
   return (
-    <div>
-      <h2 className="text-red-500">Hello world</h2>
-    </div>
+    <AnimatePresence mode="wait">
+      <RouterProvider router={router} />
+    </AnimatePresence>
   );
 };
 
